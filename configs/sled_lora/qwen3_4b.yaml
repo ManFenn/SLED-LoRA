@@ -1,0 +1,58 @@
+# Uploaded-release default preset; expert count K is discovered, not fixed.
+model: Qwen/Qwen3-4B
+trust_remote_code: false
+
+feature:
+  mode: bypass
+  bypass_block: 29  # Zero-based block index.
+  batch_size: 8
+  max_length: 1536
+  dtype: bfloat16
+  device: cuda
+
+rmed:
+  penalty_scale: 0.25
+  split_penalty_scale: 1.0
+  split_max_iter: 8
+  min_new_evidence: 150
+  micro_deploy_min: 150
+  radius_std_mult: 1.25
+  cold_start_radius: 0.25
+  radius_floor: 0.02
+  radius_ceiling: 0.8
+  lambda_size_fixed: 0.75
+  copy_enabled: true
+  copy_center_weight: 0.0
+  copy_margin_factor: 0.15
+  copy_margin_floor: 0.01
+  max_copy_per_sample: null
+
+training:
+  seed: 0
+  batch_size: 8
+  grad_accum: 1
+  epochs: 1.0
+  max_seq_len: 1536
+  learning_rate: 0.0001
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  gradient_checkpointing: true
+  dtype: bfloat16
+  device: cuda
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+evaluation:
+  batch_size: 8
+  max_length: 1536
+  dtype: bfloat16
+  device: cuda

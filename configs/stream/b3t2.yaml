@@ -1,0 +1,18 @@
+sources:
+  - name: mmlu_pro
+    dataset_id: TIGER-Lab/MMLU-Pro
+  - name: cmmlu
+    dataset_id: haonan-li/cmmlu
+
+# Default train/validation/test = 8:1:1, stratified by class.
+# Cumulative floor boundaries are fixed in btd_rw.stream.
+btd_rw:
+  seed: 0
+  block_size: 3
+  stable_phases_per_block: 1
+  transition_phases_between_blocks: 2
+  stable_classes_per_phase: 3
+  transition_classes_per_phase: 3
+  alpha_base: 0.3
+  alpha_scale: 10.0
+  capacity_temperature: 0.5
